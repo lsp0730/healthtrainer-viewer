@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <title>헬톡버디 뷰어</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23257de0%22/%3E%3Cpath d=%22M18 56h16l8-20 14 36 10-24h16%22 stroke=%22white%22 stroke-width=%228%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 로그인 -->
+  <main id="login-view" class="login" hidden>
+    <form id="login-form" class="login-card" autocomplete="on">
+      <h1>헬톡버디 뷰어</h1>
+      <p class="muted">운동·수면·체성분·식단 기록 보기 (읽기 전용)</p>
+      <label>이메일
+        <input id="login-email" type="email" autocomplete="username" required />
+      </label>
+      <label>비밀번호
+        <input id="login-password" type="password" autocomplete="current-password" required />
+      </label>
+      <button type="submit" id="login-submit">로그인</button>
+      <p id="login-error" class="error" role="alert" hidden></p>
+    </form>
+  </main>
+
+  <!-- 본문 -->
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <div class="brand">헬톡버디 <span class="muted">뷰어</span></div>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="trends" aria-selected="true">추이</button>
+        <button role="tab" data-tab="day" aria-selected="false">하루 보기</button>
+      </nav>
+      <div class="topbar-right">
+        <span id="live-dot" class="live" title="실시간 연결 상태">● 실시간</span>
+        <button id="logout" class="ghost">로그아웃</button>
+      </div>
+    </header>
+
+    <section id="tab-trends" class="page">
+      <div class="filters" role="group" aria-label="기간">
+        <button data-range="7">7일</button>
+        <button data-range="30" class="active">30일</button>
+        <button data-range="90">90일</button>
+        <button data-range="365">1년</button>
+        <button data-range="0">전체</button>
+        <span id="range-label" class="muted"></span>
+      </div>
+      <div id="kpis" class="kpis"></div>
+      <div id="charts" class="grid"></div>
+    </section>
+
+    <section id="tab-day" class="page" hidden>
+      <div class="day-layout">
+        <aside class="cal-col">
+          <div class="card calendar">
+            <div class="cal-head">
+              <button id="cal-prev" class="ghost icon" aria-label="이전 달">◀</button>
+              <h2 id="cal-title"></h2>
+              <button id="cal-next" class="ghost icon" aria-label="다음 달">▶</button>
+              <div class="spacer"></div>
+              <button id="day-today" class="ghost">오늘</button>
+            </div>
+            <div class="cal-grid cal-week" aria-hidden="true">
+              <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+            </div>
+            <div id="cal-days" class="cal-grid" role="grid" aria-label="날짜 선택"></div>
+            <div id="cal-legend" class="legend cal-legend"></div>
+            <div id="cal-summary" class="cal-summary"></div>
+          </div>
+        </aside>
+        <div class="day-detail">
+          <div class="daynav">
+            <button id="day-prev" class="ghost icon" aria-label="이전 날">◀</button>
+            <h2 id="day-title"></h2>
+            <button id="day-next" class="ghost icon" aria-label="다음 날">▶</button>
+          </div>
+          <div id="day-content" class="day-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <p id="status" class="status muted"></p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"
+          integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"
+          integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE"
+          crossorigin="anonymous"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
